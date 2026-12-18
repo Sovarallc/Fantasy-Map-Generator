@@ -108,6 +108,9 @@ const TEMPLATE = /* html */ `
         })
       )}
     </p>
+    <div style="margin: 1em 0 0.3em; font-weight: bold">Sovara Atlas (draft)</div>
+    <div><button data-action="sovaraAtlas" data-tip="Download country geometry formatted for the Sovara World Atlas">Download Sovara GeoJSON</button></div>
+    <p>Draft only. Map state IDs are not Sovara nation IDs. Link nations and review the geography before publishing.</p>
     <div style="margin: 1em 0 0.3em; font-weight: bold">${t("Export to JSON")}</div>
     <div>
       <button data-action="jsonFull" data-tip="${t("Download full data in JSON")}">${t("Full")}</button>
@@ -221,6 +224,14 @@ const ACTIONS: Record<string, (event: MouseEvent) => void> = {
   geojsonRivers: () => Services.ExportMap.saveGeoJsonRivers(),
   geojsonMarkers: () => Services.ExportMap.saveGeoJsonMarkers(),
   geojsonZones: () => Services.ExportMap.saveGeoJsonZones(),
+  sovaraAtlas: () => {
+    try {
+      Services.ExportMap.saveSovaraAtlas();
+      toast("Sovara Atlas draft exported", "success");
+    } catch (error) {
+      toast(error instanceof Error ? error.message : "Sovara export failed", "error");
+    }
+  },
   jsonFull: () => Services.ExportJson.exportToJson("Full"),
   jsonMinimal: () => Services.ExportJson.exportToJson("Minimal"),
   jsonPackCells: () => Services.ExportJson.exportToJson("PackCells"),
