@@ -1,4 +1,3 @@
-import type { PackedGraph } from "@/types/packed-graph";
 import { downloadFile } from "@/utils/file-utils";
 import { getIsolines } from "@/utils/path-utils";
 import { getFileName } from "./file-name";
