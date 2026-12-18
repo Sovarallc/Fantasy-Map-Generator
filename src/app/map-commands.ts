@@ -674,6 +674,12 @@ export const MAP_COMMANDS: MapCommand[] = [
     run: () => Services.ExportJson.exportToJson("GridCells")
   },
   {
+    id: "exportSovaraAtlas",
+    name: "Export Sovara Atlas Draft",
+    aliases: "sovara bridge country borders geojson",
+    run: () => Services.ExportMap.saveSovaraAtlas()
+  },
+  {
     id: "exportGeoJsonCells",
     name: `${t("Export to GeoJSON")}: ${t("Cells")}`,
     aliases: "download gis",
