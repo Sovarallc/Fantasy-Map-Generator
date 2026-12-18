@@ -27,6 +27,7 @@ import { ensureEl, findEl } from "@/utils/node-utils";
 import { rn } from "@/utils/number-utils";
 import { connectVertices } from "@/utils/path-utils";
 import { errorText } from "@/utils/string-utils";
+import { saveSovaraAtlas } from "./sovara-export";
 import {
   convertBlurFilters,
   getReferencedDefinitions,
@@ -1005,5 +1006,6 @@ export const ExportMap = {
   saveGeoJsonRoutes,
   saveGeoJsonRivers,
   saveGeoJsonMarkers,
-  saveGeoJsonZones
+  saveGeoJsonZones,
+  saveSovaraAtlas
 };
