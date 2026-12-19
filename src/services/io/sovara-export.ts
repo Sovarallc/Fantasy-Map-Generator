@@ -52,7 +52,7 @@ const round = (value: number): number => Math.round(value * 10) / 10;
 /** Converts country border outlines to Sovara's fictional flat XY coordinates. */
 export function toSovaraAtlas(
   states: Country[],
-  burgs: Array<{ name: string } | undefined>,
+  burgs: Array<{ name?: string } | undefined>,
   outlines: Outline,
   width: number,
   height: number
